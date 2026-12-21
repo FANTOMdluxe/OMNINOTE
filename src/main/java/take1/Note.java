@@ -65,6 +65,9 @@ public class Note{
 	public String getTitle(){
 		return this.noteTitle;
 	}
+	public void setTitle(String title){
+		this.noteTitle=title;
+	}
 
 	public void viewNote(int userId, int noteId){}
 	
@@ -129,7 +132,15 @@ public class Note{
 						System.out.print("Title: ");
 						bClose();
 						
-						this.noteTitle =sc.nextLine();
+						String hmm =sc.nextLine();
+						while(hmm.length()==0){
+							System.out.println("Invalid title. Please enter a valid title");
+							bOpen();
+							System.out.print("Title: ");
+							bClose();
+							hmm = sc.nextLine();
+						}
+						this.setTitle(hmm);
 						result = true;
 
 						

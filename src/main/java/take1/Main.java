@@ -19,7 +19,8 @@ public class Main{
 
 		Class.forName("org.mariadb.jdbc.Driver");
 		
-
+	loop1:while(true){
+	
 
 		Credential sample= Credential.start();
 
@@ -28,11 +29,12 @@ public class Main{
 		print("0\33[H\033[2J");
 
 
-		while(true){
+		loop2:while(true){
 			print("\033[H\033[2J");
 			char data1 = Menu.front(sample);
 	
 			switch (data1){
+				case '0'-> {continue loop1;}
 
 				case '2'->NoteService.editNote(sample);
 
@@ -56,7 +58,7 @@ public class Main{
 			}
 
 		}
-
+	}
 
 	}
 }

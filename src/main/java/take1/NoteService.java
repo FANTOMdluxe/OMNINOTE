@@ -46,15 +46,23 @@ class NoteService{
 		printn(LocalDate.now());
 		print("Title: ");
 		bClose();
-		String title = sc.nextLine();
+
+		String title = sc.nextLine().strip();
+		while(title.length()==0){
+			System.out.println("Invalid title. Provide a valid title");
+			title = sc.nextLine().strip();
+		}
+
 		bOpen();
 		System.out.print("Text:");
+
 		bClose();
 
 		String txt = sc.nextLine();
 
 		Note newone = new Note(title,txt);
 		newone.setuid(crd.getId());
+		
 
 		int result = db.addNote(newone);
 		db.close();}

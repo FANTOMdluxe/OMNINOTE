@@ -5,15 +5,30 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
+import java.util.Map;
+import java.util.HashMap;
 
 
 class Database implements AutoCloseable{
+
 	
-	static final String url = System.getenv().getOrDefault("DB_URL","jdbc:mariadb://localhost:3306/omninote");
+       	String url ;
 
-	static final String userName = System.getenv().getOrDefault("DB_USER","username");
+       	String userName;
 
-	static final String passWord = System.getenv().getOrDefault("DB_PASSWORD","password");
+	String passWord ;
+
+	{
+		Map<String, String> dbCred = EnvHandler.load(".env");
+		
+		url= dbCred.getOrDefault("DB_URL",System.getenv().getOrDefault("DB_URL","jdbc:mariadb://localhost:3306/omninote"));
+		userName= dbCred.getOrDefault("DB_USER",System.getenv().getOrDefault("DB_USER","Username"));
+		passWord= dbCred.getOrDefault("DB_PASSWORD",System.getenv().getOrDefault("DB_PASSWORD","Password"));
+		System.out.println(url+ " "+ userName+" "+ passWord);
+		
+
+
+	}
 	Connection conn;
 	
 	@Override
@@ -35,6 +50,7 @@ class Database implements AutoCloseable{
 
 	
 	int check(String uName , String pWord) throws SQLException{
+		if((uName.length()==0)||(pWord.length()==0)){return -1;}
 		PreparedStatement stmt = conn.prepareStatement("select * from credentials where username =?");
 		stmt.setString(1,uName);
 
@@ -55,6 +71,7 @@ class Database implements AutoCloseable{
 
 
 	int add(String uName, String pWord) throws SQLException{
+		if((uName.length()==0)||(pWord.length()==0)){return -1;}
 		PreparedStatement stmt = conn.prepareStatement("select * from credentials where username= ?");
 		stmt.setString(1,uName);
 		ResultSet rows = stmt.executeQuery();

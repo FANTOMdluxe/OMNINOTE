@@ -57,12 +57,15 @@ class Credential{
 
 	static Credential login(Database db) throws SQLException{
 
+		System.out.print("\033[H\033[2J");
+
+
 		Scanner sc  = new Scanner(System.in);
 		System.out.println("welcome to Login Screen!!!");
 		System.out.print("Enter Username: ");
-		String uName = sc.nextLine();
+		String uName = sc.nextLine().strip();
 		System.out.print("Enter Password: ");
-		String pWord= sc.nextLine();
+		String pWord= sc.nextLine().strip();
 
 	       	int result= db.check(uName,pWord);
 		Credential crd =new Credential();
@@ -83,22 +86,21 @@ class Credential{
 
 
 	static Credential register(Database db) throws SQLException{
-		System.out.println("welocome to Register Screen!!!");
+		System.out.print("\033[H\033[2J");
 
 		Scanner sc  = new Scanner(System.in);
 		System.out.println("welcome to Register Screen!!!");
 
 		System.out.print("Enter Username: ");
-		String uName = sc.nextLine();
+		String uName = sc.nextLine().strip();
 		System.out.print("Enter Password: ");
-		String pWord= sc.nextLine();
+		String pWord= sc.nextLine().strip();
 
 	       	int result= db.add(uName,pWord);
 		Credential crd =new Credential();
 
 		if(result!=-1){
 			System.out.println("succesful Registered!!! with Id: " +result);
-			//iDatabase.createTable(result);
 			crd.setId(result);
 			crd.setUser(uName);
 			crd.setPass(pWord);
@@ -121,7 +123,11 @@ class Credential{
 		Credential crd = new Credential();
 		while(crd.id==0){
 			System.out.print("Login(L)/Register(R):");
-			String data = sc.next();sc.nextLine();
+			String data = sc.nextLine();
+		//	if(data.length!=1){continue;}
+			
+
+			
 
 			if(data.equals("L")){
 				crd = login(db);
